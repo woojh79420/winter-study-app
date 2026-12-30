@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>반짝반짝 겨울방학 공부놀이</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff9eb5" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 상태 바 -->
+    <header class="top-bar">
+      <div class="logo">❄️ 반짝 공부놀이</div>
+      <div class="stats">
+        <span class="badge star-badge">⭐ <b id="star-count">0</b></span>
+        <span class="badge stamp-badge">💮 <b id="stamp-count">0</b>일</span>
+      </div>
+    </header>
+
+    <!-- 1. 메인 홈 화면 -->
+    <main id="home-screen" class="screen active">
+      <section class="welcome-card">
+        <h1>오늘의 미션! 🎀</h1>
+        <p id="daily-status">국어와 수학을 하나씩 풀고 도장을 쾅 찍어볼까?</p>
+        <button class="tts-btn" onclick="speakText('오늘의 미션! 국어와 수학을 하나씩 풀고 도장을 쾅 찍어볼까?')">
+          🔊 읽어주기
+        </button>
+      </section>
+
+      <section class="menu-grid">
+        <button class="menu-card korean-card" onclick="startQuiz('korean')">
+          <span class="emoji">📖</span>
+          <h2>국어 놀이</h2>
+          <p>받침·단어 맞히기</p>
+        </button>
+
+        <button class="menu-card math-card" onclick="startQuiz('math')">
+          <span class="emoji">🍓</span>
+          <h2>수학 놀이</h2>
+          <p>수 가르기·모으기</p>
+        </button>
+
+        <button class="menu-card sticker-card" onclick="openScreen('sticker-screen')">
+          <span class="emoji">🎁</span>
+          <h2>내 스티커북</h2>
+          <p>모은 스티커 보기</p>
+        </button>
+
+        <button class="menu-card stamp-card" onclick="openScreen('stamp-screen')">
+          <span class="emoji">📅</span>
+          <h2>출석 도장판</h2>
+          <p>20일 겨울방학</p>
+        </button>
+      </section>
+    </main>
+
+    <!-- 2. 퀴즈 화면 -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="openScreen('home-screen')">← 홈</button>
+        <span id="quiz-title" class="quiz-title">국어 놀이</span>
+        <span id="quiz-progress" class="quiz-progress">1 / 5</span>
+      </div>
+
+      <div class="quiz-card">
+        <button class="tts-btn small" onclick="readCurrentQuestion()">🔊 문제 듣기</button>
+        <div id="question-visual" class="question-visual"></div>
+        <h2 id="question-text" class="question-text">문제 내용</h2>
+        <div id="options-grid" class="options-grid"></div>
+        <div id="feedback-box" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- 3. 스티커북 화면 -->
+    <section id="sticker-screen" class="screen">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="openScreen('home-screen')">← 홈</button>
+        <span class="quiz-title">내 스티커북</span>
+        <span class="quiz-progress">⭐ <b id="shop-stars">0</b></span>
+      </div>
+      <p class="sub-desc">별 30개로 예쁜 스티커를 뽑아 모을 수 있어!</p>
+      <button class="primary-btn" onclick="buyRandomSticker()">🎲 별 30개로 스티커 뽑기</button>
+      <div id="sticker-grid" class="sticker-grid"></div>
+    </section>
+
+    <!-- 4. 출석 도장판 화면 -->
+    <section id="stamp-screen" class="screen">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="openScreen('home-screen')">← 홈</button>
+        <span class="quiz-title">20일 출석 도장판</span>
+        <span class="quiz-progress">💮</span>
+      </div>
+      <p class="sub-desc">하루에 한 번 미션을 끝내면 도장이 쾅 찍혀!</p>
+      <div id="stamp-grid" class="stamp-grid"></div>
+    </section>
+  </div>
+
+  <!-- 축하 효과 오버레이 -->
+  <div id="celebration-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="big-emoji">🎉</div>
+      <h2 id="modal-title">참 잘했어요!</h2>
+      <p id="modal-desc">별 10개와 도장을 받았어요!</p>
+      <button class="primary-btn" onclick="closeModal()">좋아!</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
