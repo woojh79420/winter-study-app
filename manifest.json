@@ -1,0 +1,9 @@
+{
+  "name": "반짝반짝 겨울방학 공부놀이",
+  "short_name": "반짝 공부놀이",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#ff9eb5",
+  "icons": []
+}
